@@ -9,7 +9,8 @@ qardl_bic_select(y, X, pmax = 7L, qmax = 7L, constant = TRUE)
 \arguments{
 \item{y}{Numeric vector of dependent variable.}
 
-\item{X}{Matrix of covariates.}
+\item{X}{Matrix of covariates. \code{y} and \code{X} must form one
+contiguous series without missing values.}
 
 \item{pmax}{Integer. Maximum AR lag order to consider. Default is 7.}
 

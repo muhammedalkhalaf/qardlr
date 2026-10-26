@@ -1,3 +1,8 @@
+# qardlr 1.1.2
+
+* `qardl()` and `qardl_bic_select()` stop with an error when `y` or `X` contains missing values; the message gives the number and position of the incomplete rows.
+* `summary.qardl()` prints, under the gamma(tau) table, that the covariance of gamma(tau) has rank one (Cho, Kim and Shin, 2015, Theorem 1(ii)) and that its t statistics equal the t statistic of rho(tau) in absolute value. The documentation of `qardl()` states the same.
+
 # qardlr 1.1.1
 
 * Removed an empty item from the author list of `qardlr-package.Rd`, which caused an HTML validation NOTE ("trimming empty <li>"). No changes to code.
