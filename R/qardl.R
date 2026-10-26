@@ -6,7 +6,9 @@
 #'
 #' @param formula A formula of the form \code{y ~ x1 + x2 + ...} where \code{y}
 #'   is the dependent variable and \code{x1, x2, ...} are covariates.
-#' @param data A data frame containing the variables in the formula.
+#' @param data A data frame containing the variables in the formula. The
+#'   rows must form one contiguous time series without missing values;
+#'   rows with \code{NA} are not dropped and raise an error.
 #' @param tau Numeric vector of quantiles to estimate. Must be in (0, 1).
 #'   Default is \code{c(0.25, 0.50, 0.75)}.
 #' @param p Integer. AR lag order for the dependent variable. If 0,
@@ -28,7 +30,13 @@
 #'   \item{phi_se, phi_cov}{Standard errors and covariances of phi
 #'     (Theorem 1 and equation 13)}
 #'   \item{gamma}{Level coefficients \eqn{\gamma(\tau) = \sum_j
-#'     \gamma_j(\tau)} (k x ntau), with standard errors \code{gamma_se}}
+#'     \gamma_j(\tau)} (k x ntau), with standard errors \code{gamma_se}.
+#'     The asymptotic covariance of \eqn{\hat\gamma(\tau)} is
+#'     \eqn{\beta(\tau)\iota'\Pi(\tau)\iota\beta(\tau)'}, of rank
+#'     one (Cho, Kim and Shin, 2015, Theorem 1(ii)), so the t statistics
+#'     of the elements of \eqn{\gamma(\tau)} are equal in absolute value
+#'     to the t statistic of \eqn{\rho(\tau)} and test the same
+#'     hypothesis}
 #'   \item{gamma0, gamma0_se}{Coefficients on \eqn{x_t} (the impact of
 #'     \eqn{\Delta x_t} in the ECM form) with quantile regression standard
 #'     errors}
@@ -129,6 +137,10 @@ qardl <- function(formula, data, tau = c(0.25, 0.50, 0.75),
 
   if (k < 1) {
     stop("At least one covariate is required", call. = FALSE)
+  }
+
+  if (anyNA(y) || anyNA(X)) {
+    stop(qardl_na_message(y, X), call. = FALSE)
   }
 
   if (n < 20) {

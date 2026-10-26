@@ -5,7 +5,8 @@
 #' quantile (tau = 0.5).
 #'
 #' @param y Numeric vector of dependent variable.
-#' @param X Matrix of covariates.
+#' @param X Matrix of covariates. \code{y} and \code{X} must form one
+#'   contiguous series without missing values.
 #' @param pmax Integer. Maximum AR lag order to consider. Default is 7.
 #' @param qmax Integer. Maximum distributed lag order to consider. Default is 7.
 #' @param constant Logical. Include intercept. Default is \code{TRUE}.
@@ -44,6 +45,10 @@ qardl_bic_select <- function(y, X, pmax = 7L, qmax = 7L, constant = TRUE) {
 
   n <- length(y)
   k <- ncol(X)
+
+  if (anyNA(y) || anyNA(X)) {
+    stop(qardl_na_message(y, X), call. = FALSE)
+  }
 
   pmax <- as.integer(pmax)
   qmax <- as.integer(qmax)

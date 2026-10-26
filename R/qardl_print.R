@@ -142,6 +142,10 @@ summary.qardl <- function(object, wald = TRUE, digits = 4, ...) {
 
   print_detailed_table(x$gamma, x$gamma_se, x$tau, x$nobs,
                        rownames(x$gamma), "Variable", digits)
+  cat("  Note: the asymptotic covariance of gamma(tau) has rank one\n")
+  cat("  (Cho, Kim and Shin, 2015, Theorem 1(ii)); the t statistics above\n")
+  cat("  equal the t statistic of rho(tau) in absolute value and test the\n")
+  cat("  same hypothesis. Use the Wald test with rank(R) = 1 for gamma.\n")
 
   # ============================================================
   # ECM Speed of Adjustment (rho)

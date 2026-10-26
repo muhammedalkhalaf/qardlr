@@ -98,3 +98,30 @@ test_that("gamma0 picks the coefficients on x_t and beta = gamma / (1 - sum(phi)
   expect_equal(r12, (0.25 - 0.25 * 0.5) / (0.25 * 0.75) *
                  fit$fhat[1] * om[1] / (fit$fhat[2] * om[2]))
 })
+
+test_that("missing values are rejected with an informative message", {
+  data(qardl_sim)
+  d <- qardl_sim
+  d$x1[c(10, 50)] <- NA
+  expect_error(qardl(y ~ x1 + x2, data = d, tau = 0.5, p = 1, q = 1),
+               "2 of .* rows contain missing values \\(first at row 10, last at row 50\\)")
+  expect_error(qardl_bic_select(d$y, as.matrix(d[, c("x1", "x2")]), pmax = 2, qmax = 2),
+               "contain missing values")
+})
+
+test_that("BIC selection on a complete sample is unchanged", {
+  data(qardl_sim)
+  X <- as.matrix(qardl_sim[, c("x1", "x2")])
+  b <- qardl_bic_select(qardl_sim$y, X, pmax = 3, qmax = 3)
+  fit <- qardl(y ~ x1 + x2, data = qardl_sim, tau = 0.5, pmax = 3, qmax = 3)
+  expect_equal(c(fit$p, fit$q), c(b$p_opt, b$q_opt))
+  expect_equal(fit$bic_grid, b$bic_grid)
+})
+
+test_that("gamma t statistics equal the rho t statistic in absolute value", {
+  data(qardl_sim)
+  fit <- qardl(y ~ x1 + x2, data = qardl_sim, tau = c(0.25, 0.5), p = 2, q = 2)
+  tg <- abs(fit$gamma / fit$gamma_se)
+  tr <- abs(fit$rho / fit$rho_se)
+  for (j in seq_along(fit$tau)) expect_equal(unname(tg[, j]), rep(unname(tr[j]), fit$k), tolerance = 1e-8)
+})
