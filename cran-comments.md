@@ -1,11 +1,13 @@
-## qardlr 1.1.2
+## qardlr 1.1.3
 
-The version on CRAN is 1.0.1. This submission contains the changes listed in NEWS.md for 1.1.0, 1.1.1 and 1.1.2.
+This release makes qardl_rolling() stop on missing values, documents two arguments without effect, restores the state of the random number generator after qardl_simulate(seed = ), and updates the README. Results on complete data do not change.
 
 ## Test environments
 
-* Ubuntu 24.04, R-devel (2026-09-25 r90590), R CMD check --as-cran
+* Linux, R 4.5.3, R CMD check --as-cran
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 1 note
+
+The note is about the incoming checks, which need Internet access to CRAN; it was not available on the test machine.

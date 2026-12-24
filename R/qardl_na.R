@@ -9,6 +9,6 @@ qardl_na_message <- function(y, X) {
   sprintf(paste0(
     "%d of %d rows contain missing values (first at row %d, last at row %d). ",
     "QARDL lags require one contiguous sample: subset the data to the ",
-    "complete, contiguous rows before calling qardl() or qardl_bic_select()."),
+    "complete, contiguous rows first."),
     length(idx), length(y), idx[1], idx[length(idx)])
 }

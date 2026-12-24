@@ -18,7 +18,8 @@ qardl_rolling(
 \arguments{
 \item{formula}{A formula of the form \code{y ~ x1 + x2 + ...}.}
 
-\item{data}{A data frame containing the variables.}
+\item{data}{A data frame containing the variables, one row per period in
+time order and without missing values.}
 
 \item{tau}{Numeric vector of quantiles. Default is \code{c(0.25, 0.50, 0.75)}.}
 

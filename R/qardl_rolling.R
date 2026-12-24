@@ -4,7 +4,8 @@
 #' parameter stability over time.
 #'
 #' @param formula A formula of the form \code{y ~ x1 + x2 + ...}.
-#' @param data A data frame containing the variables.
+#' @param data A data frame containing the variables, one row per period in
+#'   time order and without missing values.
 #' @param tau Numeric vector of quantiles. Default is \code{c(0.25, 0.50, 0.75)}.
 #' @param p Integer. AR lag order. Default is 1.
 #' @param q Integer. Distributed lag order. Default is 1.
@@ -73,6 +74,10 @@ qardl_rolling <- function(formula, data, tau = c(0.25, 0.50, 0.75),
 
   if ("(Intercept)" %in% colnames(X)) {
     X <- X[, colnames(X) != "(Intercept)", drop = FALSE]
+  }
+
+  if (anyNA(y) || anyNA(X)) {
+    stop(qardl_na_message(y, X), call. = FALSE)
   }
 
   n <- length(y)
@@ -182,6 +187,12 @@ qardl_rolling <- function(formula, data, tau = c(0.25, 0.50, 0.75),
     if (w %% 50 == 0) {
       message(sprintf("  Completed %d/%d windows", w, n_windows))
     }
+  }
+
+  n_failed <- sum(is.na(rho_mat[, 1]))
+  if (n_failed > 0) {
+    warning(sprintf("%d of %d windows could not be estimated; their results are NA.",
+                    n_failed, n_windows), call. = FALSE)
   }
 
   # Set dimension names

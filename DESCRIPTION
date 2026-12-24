@@ -1,8 +1,8 @@
 Package: qardlr
 Type: Package
 Title: Quantile Autoregressive Distributed Lag Model
-Version: 1.1.2
-Date: 2026-10-26
+Version: 1.1.3
+Date: 2026-12-24
 Authors@R: c(
     person("Muhammad", "Alkhalaf", 
            email = "muhammedalkhalaf@gmail.com",

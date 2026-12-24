@@ -47,12 +47,13 @@ Default is \code{rep(0.3, k)}.}
 
 \item{sigma_x}{Numeric. Standard deviation of covariate innovations. Default is 1.}
 
-\item{seed}{Integer. Random seed for reproducibility. Default is \code{NULL}.}
+\item{seed}{Integer. Random seed for reproducibility. The state of the random
+number generator is restored afterwards. Default is \code{NULL}.}
 
-\item{parallel}{Logical. Use parallel processing. Default is \code{FALSE}.}
+\item{parallel}{Not used; the replications run serially.
+\code{parallel = TRUE} gives a warning.}
 
-\item{ncores}{Integer. Number of cores for parallel processing.
-Default is \code{parallel::detectCores() - 1}.}
+\item{ncores}{Not used.}
 }
 \value{
 An object of class \code{"qardl_mc"} containing:

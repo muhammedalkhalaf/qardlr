@@ -1,3 +1,12 @@
+# qardlr 1.1.3
+
+* `qardl_rolling()`: missing values stop with the error of `qardl()`. The windows that contained them were `NA` without a message. A warning reports windows that cannot be estimated for another reason.
+* `qardl_simulate()`: `parallel` and `ncores` never had an effect. The help page says so and using them gives a warning.
+* `qardl_simulate()`: `seed` no longer changes the state of the random number generator of the session.
+* README: the long notice about version 1.0.1 described problems corrected in 1.1.0 as if they were open; it is replaced by a short one.
+* The citation takes its version number from the installed package.
+* Results on complete data are identical to version 1.1.2.
+
 # qardlr 1.1.2
 
 * `qardl()` and `qardl_bic_select()` stop with an error when `y` or `X` contains missing values; the message gives the number and position of the incomplete rows.

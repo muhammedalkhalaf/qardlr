@@ -17,10 +17,11 @@
 #'   Default is \code{rep(0.3, k)}.
 #' @param sigma_u Numeric. Standard deviation of the error term. Default is 1.
 #' @param sigma_x Numeric. Standard deviation of covariate innovations. Default is 1.
-#' @param seed Integer. Random seed for reproducibility. Default is \code{NULL}.
-#' @param parallel Logical. Use parallel processing. Default is \code{FALSE}.
-#' @param ncores Integer. Number of cores for parallel processing.
-#'   Default is \code{parallel::detectCores() - 1}.
+#' @param seed Integer. Random seed for reproducibility. The state of the random
+#'   number generator is restored afterwards. Default is \code{NULL}.
+#' @param parallel Not used; the replications run serially.
+#'   \code{parallel = TRUE} gives a warning.
+#' @param ncores Not used.
 #'
 #' @return An object of class \code{"qardl_mc"} containing:
 #' \describe{
@@ -66,6 +67,10 @@ qardl_simulate <- function(nobs = 200L, reps = 1000L,
                            sigma_u = 1, sigma_x = 1,
                            seed = NULL, parallel = FALSE, ncores = NULL) {
 
+  if (isTRUE(parallel) || !is.null(ncores)) {
+    warning("'parallel' and 'ncores' have no effect; the replications run serially.",
+            call. = FALSE)
+  }
   nobs <- as.integer(nobs)
   reps <- as.integer(reps)
   p <- as.integer(p)
@@ -96,7 +101,15 @@ qardl_simulate <- function(nobs = 200L, reps = 1000L,
   }
 
   # Set seed
-  if (!is.null(seed)) set.seed(seed)
+  if (!is.null(seed)) {
+    if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+      old_seed <- get(".Random.seed", envir = globalenv(), inherits = FALSE)
+      on.exit(assign(".Random.seed", old_seed, envir = globalenv()), add = TRUE)
+    } else {
+      on.exit(rm(".Random.seed", envir = globalenv()), add = TRUE)
+    }
+    set.seed(seed)
+  }
 
   # Initialize storage
   beta_sim <- array(NA, dim = c(k, ntau, reps))
